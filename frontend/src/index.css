@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --color-scrollbar-track: #09090b;
+  --color-scrollbar-thumb: #3f3f46;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+  accent-color: #10b981;
+}
+
+/* Native <dialog> modal scroll containment and backdrop styling */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(2px);
+}
+
+/* Accessible visually-hidden utility for live announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive data table container with sticky column headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(520px, 65vh);
+  container-type: inline-size;
+}
+
+.playlist-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.playlist-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: #18181b;
+}
+
+@container (width < 600px) {
+  .playlist-table,
+  .playlist-table thead,
+  .playlist-table tbody,
+  .playlist-table tr,
+  .playlist-table th,
+  .playlist-table td {
+    display: block;
+  }
+
+  .playlist-table thead {
+    display: none;
+  }
+
+  .playlist-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #27272a;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    background-color: #18181b;
+  }
+
+  .playlist-table td {
+    padding: 0.25rem 0;
+    border: none;
+  }
+
+  .playlist-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #a1a1aa;
+  }
+}
